@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <ctype.h>
+
+void countChars(char s[], int *digits, int *latin, int *russian, int *spaces)
+{
+    int i = 0;
+
+    *digits = *latin = *russian = *spaces = 0;
+
+    while (s[i] != '\0')
+    {
+        unsigned char c = s[i];
+
+        if (isdigit(c))
+            (*digits)++;
+        else if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
+            (*latin)++;
+        else if (c >= 192 && c <= 255)
+            (*russian)++;
+        else if (c == ' ' || c == '\t' || c == '\n')
+            (*spaces)++;
+
+        i++;
+    }
+}
+
+int main()
+{
+    char str[256];
+    int digits, latin, russian, spaces;
+
+    printf("Введите строку: ");
+    fgets(str, sizeof(str), stdin);
+
+    countChars(str, &digits, &latin, &russian, &spaces);
+
+    printf("Цифры: %d\n", digits);
+    printf("Латинские буквы: %d\n", latin);
+    printf("Русские буквы: %d\n", russian);
+    printf("Пробельные символы: %d\n", spaces);
+
+    return 0;
+}
